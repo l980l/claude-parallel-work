@@ -1,4 +1,4 @@
-# Parallel Work
+# Claude Parallel Work
 
 목표나 여러 일을 한꺼번에 말하면, 에이전트가 필요한 작업을 파악해 여러 에이전트로 나눠 처리하는 Claude Code 스킬이에요. [Orca](https://github.com/stablyai/orca)의 작업 공간과 작업자 기능을 써요.
 
@@ -12,16 +12,17 @@
 - Claude Code
 - Orca와 `orca` 명령. 작업자를 띄울 때 써요. Orca가 없으면 워크트리로 격리한 서브에이전트로 대신해요.
 - git 저장소. 작업 공간을 나누려면 필요해요.
+- Python 3.9 이상. 갱신할 때인지 확인하는 스크립트에 써요.
 
 ## 설치
 
 ```bash
-git clone https://github.com/l980l/parallel-work ~/.claude/skills/parallel-work
+git clone https://github.com/l980l/claude-parallel-work ~/.claude/skills/claude-parallel-work
 ```
 
 ## 쓰는 법
 
-평소처럼 일을 맡기거나 `/parallel-work`로 직접 불러요.
+평소처럼 일을 맡기거나 `/claude-parallel-work`로 직접 불러요.
 
 > 시즌별 순위 기능이랑 웹 순위 화면 만들고, 효과음도 넣어줘. 한꺼번에 해줘.
 
@@ -33,13 +34,19 @@ git clone https://github.com/l980l/parallel-work ~/.claude/skills/parallel-work
 
 > 모델 기준 갱신해줘
 
-지금 쓸 수 있는 모델의 공식 가격과 공개 벤치마크를 찾아 비교하고, [기준표](references/model-table.md)를 새로 써요. 작업자를 띄울 때 기준표에 없는 새 모델이 보이면 저절로 갱신해요.
+지금 쓸 수 있는 모델의 공식 가격과 공개 벤치마크를 찾아 비교하고, 작업별 기준표를 새로 써요. 말하지 않아도 스킬을 쓸 때 다음 중 하나면 저절로 갱신해요.
+
+- 그 프로젝트에서 스킬을 처음 쓸 때 (같은 날 이미 갱신했으면 그 결과를 써요)
+- 지난번 갱신 뒤로 Claude Code 버전이 바뀌었을 때
+- 기준표에 없는 새 모델이 보일 때
+
+갱신한 표는 내 컴퓨터의 `references/model-table.local.md`에만 저장돼요. 없으면 [기본 기준표](references/model-table.md)를 써요.
 
 항상 특정 모델을 쓰고 싶은 작업이 있으면 기준표의 "사용자가 고정한 기준"에 적으세요. 갱신해도 바뀌지 않아요.
 
 ## 알아둘 점
 
-- 작업자마다 별도 세션이라 토큰을 더 써요.
+- 작업자마다 별도 세션이라 토큰을 더 써요. 기준을 갱신할 때도 웹 조사에 토큰을 써요.
 - 기준표는 적힌 기준일의 공개 자료로 만들었어요. 벤치마크 순위가 내 작업의 결과와 같지는 않아요.
 - 계획 단계는 연습용 저장소로 시험했어요. **Orca 작업자를 실제로 띄워 합치는 과정은 아직 시험하지 않았어요.** 중요한 저장소에 쓰기 전에 작은 작업으로 먼저 해 보세요.
 - Orca의 공식 스킬이 아니에요. Orca의 `orchestration` 안내를 복사하지 않고, 실행할 때 `orca skills get orchestration`으로 읽어요.
@@ -49,8 +56,9 @@ git clone https://github.com/l980l/parallel-work ~/.claude/skills/parallel-work
 | 파일 | 내용 |
 |---|---|
 | `SKILL.md` | 작업 순서와 규칙 |
-| `references/model-table.md` | 작업별 모델과 effort, 근거 자료 |
+| `references/model-table.md` | 작업별 모델과 effort, 근거 자료 (기본값) |
 | `references/update-models.md` | 기준표를 갱신하는 방법 |
+| `scripts/refresh_check.py` | 기준표를 갱신할 때인지 확인 |
 
 ## 라이선스
 
